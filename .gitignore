@@ -1,0 +1,31 @@
+# ── Build artifacts (80MB each) ──
+build/
+dist/
+*.spec
+*.pkg
+OsinitAires.exe
+
+# ── Python caches ──
+__pycache__/
+*.pyc
+*.pyo
+
+# ── Tooling / IDE metadata ──
+.freebuff/
+.cloud-attachments/
+.vscode/
+desktop.ini
+
+# ── Credenciais e estado local (NUNCA publicar) ──
+jwt_secret.key
+session_jwt.json
+refresh_tokens.json
+api_config.json
+ia_config.json
+license_record.json
+notifications.json
+rede_aires_users.json
+rede_aires_messages.json
+rede_aires_posts.json
+rede_aires_follows.json
+rede_aires_voz.json
