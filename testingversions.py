@@ -635,7 +635,7 @@ def get_default_api_config():
         "discord_webhooks": {
             "login_success": {
                 "name": "🔓 Login Sucesso",
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
                 "enabled": True,
                 "description": "Notifica quando utilizador faz login com sucesso",
                 "color": 0x00FF88,
@@ -643,7 +643,7 @@ def get_default_api_config():
             },
             "login_failed": {
                 "name": "🚨 Login Falhado",
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
                 "enabled": True,
                 "description": "Tentativas falhadas de login",
                 "color": 0xFF3B5C,
@@ -651,7 +651,7 @@ def get_default_api_config():
             },
             "new_user": {
                 "name": "👤 Novo Utilizador",
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
                 "enabled": True,
                 "description": "Quando nova conta é criada",
                 "color": 0x00E5FF,

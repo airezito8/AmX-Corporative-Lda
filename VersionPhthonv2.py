@@ -3162,7 +3162,7 @@ def get_default_api_config():
 
                 "name": "🔓 Login Sucesso",
 
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
 
                 "enabled": True,
 
@@ -3178,7 +3178,7 @@ def get_default_api_config():
 
                 "name": "🚨 Login Falhado",
 
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
 
                 "enabled": True,
 
@@ -3194,7 +3194,7 @@ def get_default_api_config():
 
                 "name": "👤 Novo Utilizador",
 
-                "url": "https://discord.com/api/webhooks/1564624197974761544/KFsoITdxuQSRQN3OKyY_5TrXFYCNPJNynXWauIbpl-rZEL1woqOTzNtRWSL1bE9g-Hs1",
+                "url": "",
 
                 "enabled": True,
 
