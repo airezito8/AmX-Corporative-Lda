@@ -1,6 +1,6 @@
 {
-  "version": "2.3.10",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.10/AmXFree.exe",
-  "sha256": "ab8dc275f19ea121851082d07424682420c7c53a453a96d407b93d1a43b54080",
-  "notes": "Correcoes: removida categoria Updates do Dashboard; auto-update configurado."
+  "version": "2.3.11",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.11/AmXFree.exe",
+  "sha256": "c1f8b8045d569c1784f65e8e0c818ecf56609935b5ab9ded9762b62bfc097ab0",
+  "notes": "Novo: bloqueio remoto via status.json ou manifesto; webhook Discord opcional; removida categoria Updates do Dashboard."
 }

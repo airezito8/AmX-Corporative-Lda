@@ -1,6 +1,6 @@
 {
-  "version": "2.3.10",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.10/AmXCorporativeLda.exe",
-  "sha256": "3aa0ac87048d4f3d1480d279de023087874a59f94e54fc84517391c387e27e31",
-  "notes": "Correcoes: removida categoria Updates do Dashboard; auto-update configurado."
+  "version": "2.3.11",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.11/AmXCorporativeLda.exe",
+  "sha256": "0138531e5e74a956018bc17441398a2423e6693209827bccf3a82f7debafd2ff",
+  "notes": "Novo: bloqueio remoto via status.json ou manifesto; webhook Discord opcional; removida categoria Updates do Dashboard."
 }
