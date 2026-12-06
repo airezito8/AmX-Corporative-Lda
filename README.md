@@ -171,12 +171,12 @@ Este projeto é disponibilizado **“as is”**, sem garantias. O autor não se 
 
 ## AmX Corporative Lda (App)
 
-**Versão atual:** 2.3.14  
+**Versão atual:** 2.3.16  
 **Repositório:** https://github.com/airezito8/AmX-Corporative-Lda
 
 ### Downloads
-- Free: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXFree.exe
-- Corporate: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXCorporativeLda.exe
+- Free: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXFree.exe
+- Corporate: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXCorporativeLda.exe
 
 ### Manifestos (auto-update)
 - Free: https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/manifest-free.json
