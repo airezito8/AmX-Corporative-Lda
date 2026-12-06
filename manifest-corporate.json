@@ -1,6 +1,6 @@
 {
-  "version": "2.3.9",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.9/AmXCorporativeLda.exe",
-  "sha256": "98ac8184cdd5a6183cd2ac38ff5de57edb05578f86c7eb0f2dfe04d3c9e08904",
-  "notes": "TESTE AUTO-UPDATE v2.3.9 OK"
+  "version": "2.3.10",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.10/AmXCorporativeLda.exe",
+  "sha256": "3aa0ac87048d4f3d1480d279de023087874a59f94e54fc84517391c387e27e31",
+  "notes": "Correcoes: removida categoria Updates do Dashboard; auto-update configurado."
 }

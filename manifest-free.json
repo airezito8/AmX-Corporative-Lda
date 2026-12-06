@@ -1,6 +1,6 @@
 {
-  "version": "2.3.9",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.9/AmXFree.exe",
-  "sha256": "a67b91a2afe6c4be631baba730c56446e7a5e88d36496f61df246790d42eed3c",
-  "notes": "TESTE AUTO-UPDATE v2.3.9 OK"
+  "version": "2.3.10",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.10/AmXFree.exe",
+  "sha256": "ab8dc275f19ea121851082d07424682420c7c53a453a96d407b93d1a43b54080",
+  "notes": "Correcoes: removida categoria Updates do Dashboard; auto-update configurado."
 }
