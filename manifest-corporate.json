@@ -1,6 +1,6 @@
 {
-  "version": "2.3.15",
-  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.15/AmXCorporativeLda.exe",
-  "sha256": "f31bb45d1ab8fbd0737723dca9c77cac52f8a3bc1955928af518e428a8f6c43d",
-  "notes": "Novo: sincronizacao de posts da Rede AmX em tempo real via UDP multicast (LAN)."
+  "version": "2.3.16",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXCorporativeLda.exe",
+  "sha256": "5e03fe8f1cdd2c6bbb1dd3215379036acefb434068e6d4b38bb204b387020fd5",
+  "notes": "Novo: sub-texto Beta em todas as paginas."
 }
