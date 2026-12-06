@@ -166,3 +166,19 @@ Este projeto é disponibilizado **“as is”**, sem garantias. O autor não se 
 **OSINIT // AIRES** — *built for research, not for trouble.*
 
 </div>
+
+---
+
+## AmX Corporative Lda (App)
+
+**Versão atual:** 2.3.14  
+**Repositório:** https://github.com/airezito8/AmX-Corporative-Lda
+
+### Downloads
+- Free: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXFree.exe
+- Corporate: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXCorporativeLda.exe
+
+### Manifestos (auto-update)
+- Free: https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/manifest-free.json
+- Corporate: https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/manifest-corporate.json
+- Status (bloqueio): https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/status.json
