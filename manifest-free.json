@@ -1,6 +1,6 @@
 {
-  "version": "2.3.13",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.13/AmXFree.exe",
-  "sha256": "1d5398864c0dfa16105c5851e7bffd34af635e6d520a37c588f2fc8f9fa430e4",
-  "notes": "Novo: verificacao automatica de atualizacoes ao iniciar a app."
+  "version": "2.3.14",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXFree.exe",
+  "sha256": "78bb0715c765ea5424cad73181b2010f9aaff11cd559bcaef2fb20e53375b2dc",
+  "notes": "Repo renomeado para AmX-Corporative-Lda; URLs de update/status atualizados."
 }

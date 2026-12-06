@@ -1,6 +1,6 @@
 {
-  "version": "2.3.13",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.13/AmXCorporativeLda.exe",
-  "sha256": "4db9bb9bfb0ced801dab986008b0f375f2af663b282bb7812d3548fb7a0d067d",
-  "notes": "Novo: verificacao automatica de atualizacoes ao iniciar a app."
+  "version": "2.3.14",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXCorporativeLda.exe",
+  "sha256": "2ab45b8a20a9894b2345e7d401eec7b8dc34550e6732f9a65f4680fe4c626e0d",
+  "notes": "Repo renomeado para AmX-Corporative-Lda; URLs de update/status atualizados."
 }
