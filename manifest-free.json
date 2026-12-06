@@ -1,6 +1,6 @@
 {
-  "version": "2.3.14",
-  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.14/AmXFree.exe",
-  "sha256": "78bb0715c765ea5424cad73181b2010f9aaff11cd559bcaef2fb20e53375b2dc",
-  "notes": "Repo renomeado para AmX-Corporative-Lda; URLs de update/status atualizados."
+  "version": "2.3.15",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.15/AmXFree.exe",
+  "sha256": "5e568221e41b7d00ad981ec0f328222645b1b541f6749d341d52145218dd2187",
+  "notes": "Novo: sincronizacao de posts da Rede AmX em tempo real via UDP multicast (LAN)."
 }
