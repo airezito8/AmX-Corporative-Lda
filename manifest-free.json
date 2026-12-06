@@ -1,6 +1,6 @@
 {
-  "version": "2.3.12",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.12/AmXFree.exe",
-  "sha256": "4472982bce14d37877b4bf076e75ee855b1c319b17fb43fa49ae986cf5751d52",
-  "notes": "Novo: Rede AmX sincroniza mensagens de chat em tempo real via UDP multicast (LAN) entre PCs."
+  "version": "2.3.13",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.13/AmXFree.exe",
+  "sha256": "1d5398864c0dfa16105c5851e7bffd34af635e6d520a37c588f2fc8f9fa430e4",
+  "notes": "Novo: verificacao automatica de atualizacoes ao iniciar a app."
 }
