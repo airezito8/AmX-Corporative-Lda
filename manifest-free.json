@@ -1,6 +1,6 @@
 {
-  "version": "2.3.16",
-  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXFree.exe",
-  "sha256": "226a07050b1044b818d747c7cebc0ccf887be963631fc724f89f849d1991220b",
-  "notes": "Novo: sub-texto Beta em todas as paginas."
+  "version": "2.3.17",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.17/AmXFree.exe",
+  "sha256": "aa3dfce162d08e224eb6e54defdcd5c1ca085f006e245e46baeab134eb09b2ab",
+  "notes": "Novo: relay TCP para sincronizar Rede AmX entre IPs diferentes (chat + posts). Inclui rede_relay.py."
 }
