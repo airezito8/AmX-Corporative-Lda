@@ -1,6 +1,6 @@
 {
-  "version": "2.3.17",
-  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.17/AmXCorporativeLda.exe",
-  "sha256": "dd835dd3829d8e80f117426ed19f1b2e43e599335d1528cff6aaa7abf718fe5e",
-  "notes": "Novo: relay TCP para sincronizar Rede AmX entre IPs diferentes (chat + posts). Inclui rede_relay.py."
+  "version": "2.3.18",
+  "url": "https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.18/AmXCorporativeLda.exe",
+  "sha256": "bc26650e46a02ead808f157411741534174e451d0745c98942424f7a3eac5bb9",
+  "notes": "Correcao: posts da Rede AmX sincronizam corretamente via relay/LAN; render automatico."
 }
