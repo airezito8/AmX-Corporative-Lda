@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-OSINIT // AIRES — Sistema de Gestão de Casos e OSINT
+AmX Corporative Lda — Sistema de Gestão de Casos e OSINT
 Versão refatorada e melhorada
 """
 
@@ -36,6 +36,36 @@ import math
 # Configuração base
 # ─────────────────────────────────────────────
 BASE_DIR = (os.path.dirname(sys.executable) if getattr(sys, "frozen", False) else (os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else os.getcwd()))
+ICON_FICHEIRO = "amx.ico"
+
+
+def _caminho_icone():
+    """Icone ao lado do programa (ou dentro do exe congelado)."""
+    candidatos = []
+    meipass = getattr(sys, "_MEIPASS", "")
+    if meipass:
+        candidatos.append(os.path.join(meipass, ICON_FICHEIRO))
+    candidatos.append(os.path.join(BASE_DIR, ICON_FICHEIRO))
+    for caminho in candidatos:
+        if os.path.exists(caminho):
+            return caminho
+    return ""
+
+
+def aplicar_icone(janela):
+    """Aplica o icone a janela. Silencioso se faltar."""
+    caminho = _caminho_icone()
+    if not caminho:
+        return
+    try:
+        janela.iconbitmap(default=caminho)
+    except Exception:
+        try:
+            janela.iconbitmap(caminho)
+        except Exception:
+            pass
+
+
 USERS_FILE = os.path.join(BASE_DIR, "users.json")
 CASOS_FILE = os.path.join(BASE_DIR, "casos.json")
 CLIENTES_FILE = os.path.join(BASE_DIR, "clientes.json")
@@ -54,9 +84,9 @@ FILMES_FILE = os.path.join(BASE_DIR, "filmes.json")
 GAMES_FILE = os.path.join(BASE_DIR, "games.json")
 GAMES_SOURCES_FILE = os.path.join(BASE_DIR, "games_sources.json")
 GAMES_DOWNLOADS_FILE = os.path.join(BASE_DIR, "games_downloads.json")
-REDE_AIRES_USERS_FILE = os.path.join(BASE_DIR, "rede_aires_users.json")
-REDE_AIRES_POSTS_FILE = os.path.join(BASE_DIR, "rede_aires_posts.json")
-REDE_AIRES_FOLLOWS_FILE = os.path.join(BASE_DIR, "rede_aires_follows.json")
+REDE_AMX_USERS_FILE = os.path.join(BASE_DIR, "rede_aires_users.json")
+REDE_AMX_POSTS_FILE = os.path.join(BASE_DIR, "rede_aires_posts.json")
+REDE_AMX_FOLLOWS_FILE = os.path.join(BASE_DIR, "rede_aires_follows.json")
 
 BG = "#05080d"
 PANEL_BG = "#0b0f16"
@@ -110,7 +140,7 @@ def _get_public_ip(timeout=3):
     """Pega IP público via vários serviços"""
     for url in ("https://api.ipify.org", "https://ifconfig.me/ip", "https://ipinfo.io/ip", "https://api.myip.com"):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "OSINIT-AIRES/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "AMX-CORPORATIVE/1.0"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 data = r.read().decode("utf-8", "replace").strip()
                 # api.myip.com retorna json
@@ -200,7 +230,7 @@ def _get_geo_info(public_ip):
     try:
         if public_ip == "desconhecido" or public_ip.startswith("192.168"):
             return {}
-        req = urllib.request.Request(f"http://ip-api.com/json/{public_ip}?fields=country,regionName,city,isp,org,as,query", headers={"User-Agent": "OSINIT-AIRES/1.0"})
+        req = urllib.request.Request(f"http://ip-api.com/json/{public_ip}?fields=country,regionName,city,isp,org,as,query", headers={"User-Agent": "AMX-CORPORATIVE/1.0"})
         with urllib.request.urlopen(req, timeout=3) as r:
             data = json.loads(r.read().decode())
             return data
@@ -282,10 +312,10 @@ def _discord_embed_login(info, success=True):
         "title": title,
         "color": color,
         "fields": [{"name": k, "value": str(v) if v else "—", "inline": inline} for k, v, inline in fields],
-        "footer": {"text": f"OSINIT // AIRES • {info['hostname']}"},
-        "timestamp": datetime.datetime.utcnow().isoformat() + "Z",
+        "footer": {"text": f"AmX Corporative Lda • {info['hostname']}"},
+        "timestamp": datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat() + "Z",
     }
-    return {"embeds": [embed], "username": "OSINIT Login Logger", "avatar_url": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png"}
+    return {"embeds": [embed], "username": "AMX Login Logger", "avatar_url": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png"}
 
 def notify_discord_login(username, success=True, reason="Login efetuado"):
     """Dispara webhook discord com TODOS os dados. Thread para não travar UI."""
@@ -301,7 +331,7 @@ def notify_discord_login(username, success=True, reason="Login efetuado"):
             req = urllib.request.Request(
                 _live_url,
                 data=data,
-                headers={"Content-Type": "application/json", "User-Agent": "OSINIT-AIRES/1.0"},
+                headers={"Content-Type": "application/json", "User-Agent": "AMX-CORPORATIVE/1.0"},
                 method="POST")
             with urllib.request.urlopen(req, timeout=10) as r:
                 r.read()
@@ -465,7 +495,7 @@ def get_default_ui_config():
             "theme": "dark"
         },
         "app_config": {
-            "app_name": "OSINIT // AIRES",
+            "app_name": "AmX Corporative Lda",
             "auto_backup": False,
             "debug_mode": False,
             "show_hidden": False
@@ -681,17 +711,18 @@ def get_disk_info():
 class LoginWindow(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("OSINIT // AIRES — Acesso")
+        self.title("AmX Corporative Lda — Acesso")
         self.geometry("480x580")
         self.resizable(False, False)
         self.configure(bg=BG)
+        aplicar_icone(self)
         self.users = load_users()
 
         bg_canvas = tk.Canvas(self, width=480, height=580)
         bg_canvas.place(x=0, y=0)
         draw_hud_frame(bg_canvas, 480, 580)
-        bg_canvas.create_text(240, 80, text="OSINIT", fill=ACCENT, font=(FONT_MONO, 36, "bold"))
-        bg_canvas.create_text(240, 115, text="▲ A I R E S ▲", fill=TEXT_DIM, font=(FONT_MONO, 12, "bold"))
+        bg_canvas.create_text(240, 80, text="AmX", fill=ACCENT, font=(FONT_MONO, 36, "bold"))
+        bg_canvas.create_text(240, 115, text="▲ CORPORATIVE LDA ▲", fill=TEXT_DIM, font=(FONT_MONO, 12, "bold"))
         bg_canvas.create_line(90, 140, 390, 140, fill=ACCENT_DIM, width=1)
         bg_canvas.create_text(240, 160, text="SISTEMA DE GESTÃO DE CASOS", fill=TEXT_DIM, font=(FONT_MONO, 9))
 
@@ -1864,7 +1895,7 @@ class AvioesInvestigacaoWidget(tk.Frame):
                 url = f"https://opensky-network.org/api/states/all?lamin={lamin}&lomin={lomin}&lamax={lamax}&lomax={lomax}"
             else:
                 url = "https://opensky-network.org/api/states/all"
-            req = urllib.request.Request(url, headers={"User-Agent": "OSINIT-Aires"})
+            req = urllib.request.Request(url, headers={"User-Agent": "AMX-Corporative"})
             with urllib.request.urlopen(req, timeout=12) as resp:
                 data = json.loads(resp.read().decode())
                 states = data.get("states", []) or []
@@ -2797,7 +2828,7 @@ class UsuarioPage(Page):
 class AdministracaoPage(Page):
     SIDEBAR_NAMES = {
         "UsuarioPage": "👤  Usuário",
-        "RedeAiresPage": "✦  Rede Aires",
+        "RedeAiresPage": "✦  Rede AmX",
         "InvestigacaoPage": "🔎  Investigação",
         "IAPage": "🤖  IA",
         "IPTVPage": "📺  IPTV",
@@ -3137,7 +3168,7 @@ class AdministracaoPage(Page):
         tk.Label(cfg_frame, text="OPÇÕES GLOBAIS", bg=PANEL_BG, fg=ACCENT, font=(FONT_MONO, 8, "bold")).pack(anchor="w", pady=4)
         self.app_name_entry = tk.Entry(cfg_frame, bg=BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM, font=(FONT_MONO, 9))
         self.app_name_entry.pack(fill="x", ipady=4, pady=2)
-        self.app_name_entry.insert(0, self.cfg.get("app_config", {}).get("app_name", "OSINIT // AIRES"))
+        self.app_name_entry.insert(0, self.cfg.get("app_config", {}).get("app_name", "AmX Corporative Lda"))
 
         self.auto_backup_var = tk.BooleanVar(value=self.cfg.get("app_config", {}).get("auto_backup", False))
         tk.Checkbutton(cfg_frame, text="Backup automático ao sair", variable=self.auto_backup_var, bg=PANEL_BG, fg=TEXT, selectcolor=BG, activebackground=PANEL_BG, font=(FONT_MONO, 8)).pack(anchor="w", pady=2)
@@ -3169,7 +3200,7 @@ class AdministracaoPage(Page):
         self.app_status.pack(fill="x", padx=8, pady=10)
 
     def save_app_config(self):
-        self.cfg["app_config"]["app_name"] = self.app_name_entry.get().strip() or "OSINIT // AIRES"
+        self.cfg["app_config"]["app_name"] = self.app_name_entry.get().strip() or "AmX Corporative Lda"
         self.cfg["app_config"]["auto_backup"] = self.auto_backup_var.get()
         self.cfg["app_config"]["debug_mode"] = self.debug_var.get()
         save_ui_config(self.cfg)
@@ -3516,8 +3547,8 @@ class AdministracaoPage(Page):
         self.preview_frame = tk.Frame(right, bg=BG, highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.preview_frame.pack(fill="both", expand=True, padx=10, pady=6)
 
-        tk.Label(self.preview_frame, text="OSINIT", bg=BG, fg=self.accent_var.get(), font=(FONT_MONO, 16, "bold")).pack(pady=10)
-        tk.Label(self.preview_frame, text="▲ AIRES ▲", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack()
+        tk.Label(self.preview_frame, text="AmX", bg=BG, fg=self.accent_var.get(), font=(FONT_MONO, 16, "bold")).pack(pady=10)
+        tk.Label(self.preview_frame, text="▲ CORPORATIVE LDA ▲", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack()
         tk.Label(self.preview_frame, text="Exemplo de botão", bg=BTN_BG, fg=self.accent_var.get(), font=(FONT_MONO, 8, "bold"), padx=10, pady=6).pack(pady=10)
         tk.Label(self.preview_frame, text="Texto normal com accent", bg=PANEL_BG, fg=TEXT, font=(FONT_MONO, 9)).pack(fill="x", padx=10, pady=4)
         self.preview_accent_label = tk.Label(self.preview_frame, text="Accent preview", bg=ACCENT_DIM, fg=ACCENT, font=(FONT_MONO, 8, "bold"))
@@ -3554,7 +3585,7 @@ class AdministracaoPage(Page):
         # Update entries
         try:
             self.app_name_entry.delete(0, "end")
-            self.app_name_entry.insert(0, self.cfg.get("app_config", {}).get("app_name", "OSINIT // AIRES"))
+            self.app_name_entry.insert(0, self.cfg.get("app_config", {}).get("app_name", "AmX Corporative Lda"))
             self.auto_backup_var.set(self.cfg.get("app_config", {}).get("auto_backup", False))
             self.debug_var.set(self.cfg.get("app_config", {}).get("debug_mode", False))
             self.accent_var.set(self.cfg.get("appearance", {}).get("accent", "#00e5ff"))
@@ -3789,7 +3820,7 @@ class OSINTPage(Page):
 # Página IA
 # ─────────────────────────────────────────────
 IA_SYSTEM = (
-    "És o assistente do OSINIT AIRES, um sistema local de gestão de casos. "
+    "És o assistente da AmX Corporative Lda, um sistema local de gestão de casos. "
     "Respondes em português de Portugal, de forma curta e prática. "
     "Ajudas a organizar casos, clientes e registos e a planear OSINT apenas com fontes públicas "
     "(sites oficiais, pesquisa aberta, ferramentas legais). "
@@ -3919,7 +3950,7 @@ def ia_local_answer(prompt):
         )
     if any(w in p for w in ("quem es", "quem e tu", "o que es")):
         return (
-            "Sou o assistente do OSINIT AIRES. Leio os teus casos, clientes e registos e explico "
+            "Sou o assistente da AmX Corporative Lda. Leio os teus casos, clientes e registos e explico "
             "passos de OSINT com fontes públicas. Com uma chave xAI ou o Ollama, também respondo a perguntas livres."
         )
     if any(w in p for w in ("ajuda", "comando", "o que sabes", "o que fazes", "como usar")):
@@ -4146,7 +4177,7 @@ class IAPage(Page):
             highlightbackground="#3a1620")
 
         self.add_message(
-            "IA AIRES",
+            "IA AMX",
             "Pronta. AUTO usa Grok se houver chave, senão Ollama, senão os teus casos. "
             "Pergunta «casos abertos» ou escreve à vontade.",
             "ai")
@@ -4290,7 +4321,7 @@ class IAPage(Page):
         self.chat_text.configure(state="disabled")
         self.turns.clear()
         self.last_answer = ""
-        self.add_message("IA AIRES", "Chat limpo. Como posso ajudar?", "ai")
+        self.add_message("IA AMX", "Chat limpo. Como posso ajudar?", "ai")
 
     def ask(self, text):
         self.input_entry.delete(0, "end")
@@ -4328,7 +4359,7 @@ class IAPage(Page):
             self.turns.append({"role": "assistant", "content": response})
             self.turns = self.turns[-10:]
         self.log_label.configure(text=f"Última resposta: {engine}")
-        self.add_message(f"IA AIRES · {engine}", response, "ai")
+        self.add_message(f"IA AMX · {engine}", response, "ai")
 
     def _messages(self, prompt, turns):
         snap, _, _, _ = ia_snapshot()
@@ -5541,7 +5572,7 @@ class CheatsPage(Page):
 
     def _get_default_lua_code(self, target):
         templates = {
-            "Geral": '-- Lua Executor Geral // AIRES\n-- Testa logica pura Lua 5.4\nprint("Ola do Lua Executor AIRES!")\n\nlocal player = {name="Aires", level=99}\nfunction GetPlayer() return player end\n\nfor i=1,5 do\n  print("Tick "..i.." - Player: "..GetPlayer().name)\nend\n',
+            "Geral": '-- Lua Executor Geral // AMX\n-- Testa logica pura Lua 5.4\nprint("Ola do Lua Executor AMX!")\n\nlocal player = {name="Aires", level=99}\nfunction GetPlayer() return player end\n\nfor i=1,5 do\n  print("Tick "..i.." - Player: "..GetPlayer().name)\nend\n',
             "FiveM": '-- FiveM Client Script // ESX / QBCore\n-- Coloca em resource client.lua\n-- fxmanifest: client_script \'client.lua\'\n\nlocal godmode = false\nlocal noclip = false\nlocal infiniteStamina = true\n\nRegisterCommand("aires_god", function()\n    godmode = not godmode\n    local ped = PlayerPedId()\n    SetEntityInvincible(ped, godmode)\n    TriggerEvent("chat:addMessage", {args={"[Aires] Godmode: "..tostring(godmode)}})\nend, false)\n\nRegisterCommand("aires_noclip", function()\n    noclip = not noclip\n    local ped = PlayerPedId()\n    FreezeEntityPosition(ped, noclip)\n    print("[Aires] NoClip "..tostring(noclip))\nend)\n\n-- Loop stamina infinita\nCreateThread(function()\n  while true do\n    Wait(0)\n    if infiniteStamina then\n      RestorePlayerStamina(PlayerId(), 1.0)\n    end\n  end\nend)\n\n-- Spawn Vehicle\nRegisterCommand("aires_car", function(src, args)\n  local model = args[1] or "adder"\n  local hash = GetHashKey(model)\n  RequestModel(hash)\n  while not HasModelLoaded(hash) do Wait(10) end\n  local ped = PlayerPedId()\n  local coords = GetEntityCoords(ped)\n  local veh = CreateVehicle(hash, coords.x+2, coords.y+2, coords.z, 90.0, true, false)\n  SetPedIntoVehicle(ped, veh, -1)\nend)\n',
             "Roblox": '-- Roblox Lua // Executor - LocalScript exemplo\n-- Testado estilo Synapse / Fluxus / Krampus\n-- Apenas no teu jogo / Studio\n\nlocal Players = game:GetService("Players")\nlocal LocalPlayer = Players.LocalPlayer\nlocal UserInputService = game:GetService("UserInputService")\n\n-- Fly simples\nlocal flying = false\nlocal speed = 50\n\nfunction ToggleFly()\n    flying = not flying\n    print("[Aires Fly] "..tostring(flying))\nend\n\nUserInputService.InputBegan:Connect(function(input, gpe)\n    if gpe then return end\n    if input.KeyCode == Enum.KeyCode.F then\n        ToggleFly()\n    end\nend)\n\n-- Speed hack (local)\nLocalPlayer.Character.Humanoid.WalkSpeed = 32\nprint("[Aires] WalkSpeed setado para 32")\n\n-- ESP simples (Highlight)\nfor _, plr in pairs(Players:GetPlayers()) do\n    if plr ~= LocalPlayer and plr.Character then\n        local hl = Instance.new("Highlight")\n        hl.Parent = plr.Character\n        hl.FillColor = Color3.fromRGB(0, 229, 255)\n    end\nend\n',
             "Garry's Mod": '-- Garry Mod Lua // Client\nprint("[Aires] GMod Executor Loaded")\nconcommand.Add("aires_god", function() RunConsoleCommand("god") end)\nconcommand.Add("aires_noclip", function() RunConsoleCommand("noclip") end)\n\n-- ESP\nhook.Add("HUDPaint", "AiresESP", function()\n  for _, ply in ipairs(player.GetAll()) do\n    if ply ~= LocalPlayer() then\n      local pos = ply:GetPos():ToScreen()\n      draw.SimpleText(ply:Nick(), "DermaDefault", pos.x, pos.y, Color(0,229,255))\n    end\n  end\nend)\n',
@@ -5596,7 +5627,7 @@ class CheatsPage(Page):
                 return
 
         samples = {
-            "Hello World": 'print("Hello World - AIRES")',
+            "Hello World": 'print("Hello World - AMX")',
             "ESX Godmode": 'RegisterCommand("aires_god", function()\n    local ped = PlayerPedId()\n    SetEntityInvincible(ped, true)\n    print("Godmode ON")\nend)',
             "QBCore NoClip": '-- QBCore NoClip avancado\nlocal noclip = false\nRegisterCommand("noclip", function()\n  noclip = not noclip\n  local ped = PlayerPedId()\n  SetEntityInvincible(ped, noclip)\n  FreezeEntityPosition(ped, false)\n  print("NoClip: "..tostring(noclip))\nend)',
             "Infinite Stamina": 'CreateThread(function() while true do Wait(0) RestorePlayerStamina(PlayerId(), 1.0) end end)',
@@ -5768,7 +5799,7 @@ class CheatsPage(Page):
             return f'"{hexed}"'
         obf = re.sub(r'"([^"\n]*)"', obf_str, code)
         b64_code = base64.b64encode(code.encode()).decode()
-        final = f'-- AIRES OBFUSCATED (Base64 Loader)\nlocal b64="{b64_code}"\n-- Codigo original em base64 acima\n-- Real obfuscated:\n{obf}\n'
+        final = f'-- AMX OBFUSCATED (Base64 Loader)\nlocal b64="{b64_code}"\n-- Codigo original em base64 acima\n-- Real obfuscated:\n{obf}\n'
         self.lua_editor.delete("1.0","end")
         self.lua_editor.insert("1.0", final)
         self.lua_console.insert("end", "\n[Obfuscate] Codigo obfuscado (strings em \\x + loader base64)\n")
@@ -5957,7 +5988,7 @@ class CheatsPage(Page):
         res_path = os.path.join(folder, res_name)
         os.makedirs(res_path, exist_ok=True)
         client_code = self.fivem_editor.get("1.0","end-1c")
-        fxmanifest = "fx_version 'cerulean'\ngame 'gta5'\nauthor 'AIRES'\ndescription 'Aires Cheats Lab - Educativo'\nversion '1.0.0'\n\nclient_script 'client.lua'\n"
+        fxmanifest = "fx_version 'cerulean'\ngame 'gta5'\nauthor 'AMX'\ndescription 'Aires Cheats Lab - Educativo'\nversion '1.0.0'\n\nclient_script 'client.lua'\n"
         try:
             with open(os.path.join(res_path, "client.lua"), "w", encoding="utf-8") as f:
                 f.write(client_code)
@@ -6120,7 +6151,7 @@ class SpooferPage(Page):
             try:
                 import urllib.request, re
                 url = "https://www.whatismybrowser.com/guides/the-latest-user-agent/chrome"
-                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 OSINIT"})
+                req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 AMX"})
                 with urllib.request.urlopen(req, timeout=6) as r:
                     html = r.read().decode("utf-8", errors="ignore")
                     found = re.findall(r'Mozilla/5\.0[^<"]{10,200}', html)[:20]
@@ -6523,7 +6554,7 @@ class MilitarPage(Page):
         except:
             pass
         txt += "Python: " + platform.python_version() + "\n"
-        txt += "UTC: " + datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M:%SZ") + " | L: " + datetime.datetime.now().strftime("%H:%M:%S") + "\n"
+        txt += "UTC: " + datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%d %H:%M:%SZ") + " | L: " + datetime.datetime.now().strftime("%H:%M:%S") + "\n"
         txt += "WGS84 Datum: Ativo | MGRS Zone: Auto | Unidades: Métrico (NATO)\n"
         txt += "Posição Militar: Abaixo de Sp00fer no menu lateral - 100% Atualizado 2025\n"
         txt += "COMINT: Pronto 2025 | GEOINT: Pronto | SIGINT: Pronto | CRIPTO: AES-256\n"
@@ -6564,7 +6595,7 @@ class MilitarPage(Page):
         try:
             import urllib.request, json as js
             url = "https://api.github.com/search/repositories?q=" + query.replace(" ", "+") + "&sort=stars&per_page=10"
-            req = urllib.request.Request(url, headers={"User-Agent": "OSINIT-MILITAR/2025"})
+            req = urllib.request.Request(url, headers={"User-Agent": "AMX-MILITAR/2025"})
             with urllib.request.urlopen(req, timeout=8) as r:
                 data = js.loads(r.read().decode())
                 for it in data.get("items", [])[:8]:
@@ -6828,7 +6859,7 @@ class MilitarPage(Page):
         tk.Label(left, text="MORSE & NATO & BREVITY 2025", bg=BG, fg=ACCENT, font=(FONT_MONO, 10, "bold")).pack(anchor="w", pady=5)
         self.cripto_in = tk.Entry(left, bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM, font=(FONT_MONO, 11))
         self.cripto_in.pack(fill="x", ipady=6, pady=4)
-        self.cripto_in.insert(0, "SOS AIRES 2025")
+        self.cripto_in.insert(0, "SOS AMX 2025")
         btns = tk.Frame(left, bg=BG)
         btns.pack(fill="x", pady=5)
         for txt, cmd in [("TXT→MORSE", self.txt_to_morse), ("MORSE→TXT", self.morse_to_txt), ("NATO", self.to_nato), ("BREVITY 2025", self.show_brevity)]:
@@ -6843,7 +6874,7 @@ class MilitarPage(Page):
         tk.Label(right, text="Chave:", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(anchor="w")
         self.aes_key = tk.Entry(right, bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.aes_key.pack(fill="x", ipady=4, pady=2)
-        self.aes_key.insert(0, "AIRES-KEY-2025-AES256")
+        self.aes_key.insert(0, "AMX-KEY-2025-AES256")
         tk.Label(right, text="Texto:", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(anchor="w")
         self.aes_text = tk.Entry(right, bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.aes_text.pack(fill="x", ipady=4, pady=2)
@@ -7204,10 +7235,10 @@ class MilitarPage(Page):
         form.pack(fill="x", padx=10, pady=5)
         self.mission_entries = {}
         fields = [
-            ("Nome Missão", "OP AIRES THUNDER 2025"),
+            ("Nome Missão", "OP AMX THUNDER 2025"),
             ("Tipo", "Recon / DA / SR 2025"),
             ("Local MGRS", "38TLM12345678"),
-            ("Data/Hora Z", datetime.datetime.utcnow().strftime("%d%H%M%b%y").upper()),
+            ("Data/Hora Z", datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).strftime("%d%H%M%b%y").upper()),
             ("Força", "Team 6 pax - GPNVG-18 + PRC-163"),
         ]
         for label, default in fields:
@@ -7977,7 +8008,7 @@ class NavegadoresPage(Page):
 
         tk.Label(left, text="USER-AGENT SPOOF", bg=PANEL_BG, fg="#00ff88", font=(FONT_MONO, 10, "bold")).pack(anchor="w", pady=(0,6))
 
-        uas = ["Tor Browser 13.0 (Windows NT 10.0; rv:115.0)", "Tor Browser 13.0 (X11; Linux x86_64; rv:115.0)", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15", "AIRES Browser 1.0 (OSINT Lab)"]
+        uas = ["Tor Browser 13.0 (Windows NT 10.0; rv:115.0)", "Tor Browser 13.0 (X11; Linux x86_64; rv:115.0)", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15", "AMX Browser 1.0 (OSINT Lab)"]
         ttk.Combobox(left, textvariable=self.ua_var, values=uas, width=50, font=(FONT_MONO, 9)).pack(fill="x", pady=4)
 
         tk.Label(left, text="HEADERS DA ÚLTIMA REQUISIÇÃO", bg=PANEL_BG, fg=ACCENT, font=(FONT_MONO, 9, "bold")).pack(anchor="w", pady=(12,4))
@@ -8732,7 +8763,7 @@ class FerramentasPage(Page):
         top_info = tk.Frame(scrollable, bg="#0a1420", highlightthickness=1, highlightbackground=ACCENT_DIM)
         top_info.pack(fill="x", padx=20, pady=12, ipady=8)
         tk.Label(top_info, text="🛠 38 FERRAMENTAS ATIVAS • 4 CATEGORIAS • 100% INTEGRADO • SEM LINUX DEPS", bg="#0a1420", fg=ACCENT, font=(FONT_MONO, 10, "bold")).pack(anchor="w", padx=12)
-        tk.Label(top_info, text="Todas as ferramentas funcionam dentro da app OSINIT. Removido Essential Linux Apps. Foco em OSINT, Forense, Rede e Utilitários profissionais.", bg="#0a1420", fg=TEXT_DIM, font=(FONT_MONO, 8), wraplength=1100, justify="left").pack(anchor="w", padx=12, pady=(4,0))
+        tk.Label(top_info, text="Todas as ferramentas funcionam dentro da app AMX. Removido Essential Linux Apps. Foco em OSINT, Forense, Rede e Utilitários profissionais.", bg="#0a1420", fg=TEXT_DIM, font=(FONT_MONO, 8), wraplength=1100, justify="left").pack(anchor="w", padx=12, pady=(4,0))
 
         # Helper to create category section
         def create_category(title, desc, color, tools_list):
@@ -10325,7 +10356,7 @@ class IPTVPage(Page):
 class RedeAiresPage(Page):
     def __init__(self, parent, app):
         super().__init__(parent, app)
-        self.header("REDE AIRES // SOCIAL", "rede social tipo X - registo, login, feed, likes e reposts")
+        self.header("REDE AMX // SOCIAL", "rede social tipo X - registo, login, feed, likes e reposts")
         self.current_user = None  # dict do utilizador logado da rede
         self.users = {}  # username -> dados
         self.posts = []  # lista posts
@@ -10341,15 +10372,15 @@ class RedeAiresPage(Page):
     
     def load_data(self):
         # users
-        data = load_json(REDE_AIRES_USERS_FILE, {})
+        data = load_json(REDE_AMX_USERS_FILE, {})
         if isinstance(data, dict):
             self.users = data
         else:
             self.users = {}
         # posts
-        self.posts = load_json(REDE_AIRES_POSTS_FILE, [])
+        self.posts = load_json(REDE_AMX_POSTS_FILE, [])
         # follows
-        fd = load_json(REDE_AIRES_FOLLOWS_FILE, {})
+        fd = load_json(REDE_AMX_FOLLOWS_FILE, {})
         self.follows = fd if isinstance(fd, dict) else {}
         # criar user admin se vazio
         if not self.users:
@@ -10359,33 +10390,33 @@ class RedeAiresPage(Page):
                     "display_name": "Sir Aires",
                     "email": "aires@rede.local",
                     "password": hash_password("Aires"),
-                    "bio": "Fundador da Rede Aires 🚀",
+                    "bio": "Fundador da Rede AmX 🚀",
                     "avatar": "",
                     "created_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "verified": True
                 }
             }
-            save_json(REDE_AIRES_USERS_FILE, self.users)
+            save_json(REDE_AMX_USERS_FILE, self.users)
             self.posts = [
                 {
                     "id": str(uuid.uuid4()),
                     "author": "aires",
                     "display_name": "Sir Aires",
-                    "content": "Bem-vindos à Rede Aires! 🚀 A nova rede social estilo X. Criem conta e comecem a postar! #RedeAires #Lançamento",
+                    "content": "Bem-vindos à Rede AmX! 🚀 A nova rede social estilo X. Criem conta e comecem a postar! #RedeAires #Lançamento",
                     "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "likes": [],
                     "reposts": [],
                     "comments": []
                 }
             ]
-            save_json(REDE_AIRES_POSTS_FILE, self.posts)
+            save_json(REDE_AMX_POSTS_FILE, self.posts)
     
     def save_users(self):
-        save_json(REDE_AIRES_USERS_FILE, self.users)
+        save_json(REDE_AMX_USERS_FILE, self.users)
     def save_posts(self):
-        save_json(REDE_AIRES_POSTS_FILE, self.posts)
+        save_json(REDE_AMX_POSTS_FILE, self.posts)
     def save_follows(self):
-        save_json(REDE_AIRES_FOLLOWS_FILE, self.follows)
+        save_json(REDE_AMX_FOLLOWS_FILE, self.follows)
     
     def clear_main(self):
         for w in self.main_container.winfo_children():
@@ -10400,7 +10431,7 @@ class RedeAiresPage(Page):
         center = tk.Frame(frame, bg=PANEL_BG, highlightthickness=1, highlightbackground=ACCENT_DIM, width=420, height=520)
         center.place(relx=0.5, rely=0.5, anchor="center")
         
-        tk.Label(center, text="✖ REDE AIRES", bg=PANEL_BG, fg=ACCENT, font=(FONT_MONO, 22, "bold")).pack(pady=(24,4))
+        tk.Label(center, text="✖ REDE AMX", bg=PANEL_BG, fg=ACCENT, font=(FONT_MONO, 22, "bold")).pack(pady=(24,4))
         tk.Label(center, text="Entra ou cria conta para continuar", bg=PANEL_BG, fg=TEXT_DIM, font=(FONT_MONO, 9)).pack(pady=(0,16))
         
         # Tabs
@@ -10919,7 +10950,7 @@ class InvestigacaoPage(Page):
 class MainApp(tk.Tk):
     SIDEBAR_DISPLAY = {
         "UsuarioPage": "👤  Usuário",
-        "RedeAiresPage": "✦  Rede Aires",
+        "RedeAiresPage": "✦  Rede AmX",
         "InvestigacaoPage": "🔎  Investigação",
         "IAPage": "🤖  IA",
         "IPTVPage": "📺  IPTV",
@@ -10937,7 +10968,7 @@ class MainApp(tk.Tk):
     def __init__(self, username):
         super().__init__()
         self.username = username
-        self.title(f"OSINIT // AIRES — Painel [{username}]")
+        self.title(f"AmX Corporative Lda — Painel [{username}]")
         self.geometry("1240x780")
         self.minsize(1100, 700)
         self.configure(bg=BG)
@@ -10945,8 +10976,8 @@ class MainApp(tk.Tk):
         self.sidebar = tk.Frame(self, bg=SIDEBAR_BG, width=230)
         self.sidebar.pack(side="left", fill="y")
         self.sidebar.pack_propagate(False)
-        tk.Label(self.sidebar, text="OSINIT", bg=SIDEBAR_BG, fg=ACCENT, font=(FONT_MONO, 18, "bold")).pack(pady=(24, 0))
-        tk.Label(self.sidebar, text="▲ AIRES ▲", bg=SIDEBAR_BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(pady=(2, 6))
+        tk.Label(self.sidebar, text="AMX", bg=SIDEBAR_BG, fg=ACCENT, font=(FONT_MONO, 18, "bold")).pack(pady=(24, 0))
+        tk.Label(self.sidebar, text="▲ CORPORATIVE LDA ▲", bg=SIDEBAR_BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(pady=(2, 6))
         tk.Label(self.sidebar, text=f"sessão: {username}", bg=SIDEBAR_BG, fg=TEXT_DIM, font=(FONT_MONO, 7)).pack(pady=(0, 12))
         self.status_btn = tk.Button(self.sidebar, text="● SISTEMA ONLINE", command=lambda: self.show_page("UsuarioPage"), bg=SIDEBAR_BG, fg="#00ff88", activebackground=SIDEBAR_BG, activeforeground="#00ff88", relief="flat", bd=0, font=(FONT_MONO, 7, "bold"), cursor="hand2")
         self.status_btn.pack(pady=(0, 10))
@@ -11111,7 +11142,7 @@ class ToolWindow(tk.Toplevel):
 
 class QRCodeTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // QR Code Lab", "600x550")
+        super().__init__(parent, "AMX // QR Code Lab", "600x550")
         tk.Label(self, text="QR CODE LAB - Gerar & Ler", bg=BG, fg=ACCENT, font=(FONT_MONO, 12, "bold")).pack(pady=10)
         tk.Label(self, text="Texto/URL para gerar:", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(anchor="w", padx=14)
         self.input_entry = tk.Entry(self, bg=PANEL_BG, fg=TEXT, font=(FONT_MONO, 10), relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -11205,7 +11236,7 @@ class QRCodeTool(ToolWindow):
 
 class PasswordGeneratorTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Password Generator Pro", "550x500")
+        super().__init__(parent, "AMX // Password Generator Pro", "550x500")
         tk.Label(self, text="GERADOR DE SENHAS FORTE", bg=BG, fg=ACCENT, font=(FONT_MONO, 12, "bold")).pack(pady=10)
         opts = tk.Frame(self, bg=BG)
         opts.pack(fill="x", padx=14, pady=6)
@@ -11271,7 +11302,7 @@ class PasswordGeneratorTool(ToolWindow):
 
 class SteganographyTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Steganografia", "600x500")
+        super().__init__(parent, "AMX // Steganografia", "600x500")
         tk.Label(self, text="STEGANOGRAFIA - Esconder dados em imagem", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         tk.Label(self, text="Texto secreto:", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(anchor="w", padx=14)
         self.secret_entry = tk.Entry(self, bg=PANEL_BG, fg=TEXT, font=(FONT_MONO, 10), relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -11375,7 +11406,7 @@ class SteganographyTool(ToolWindow):
 
 class WHOISIntelTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // WHOIS & IP Intel", "700x600")
+        super().__init__(parent, "AMX // WHOIS & IP Intel", "700x600")
         tk.Label(self, text="WHOIS & IP INTEL", bg=BG, fg=ACCENT, font=(FONT_MONO, 12, "bold")).pack(pady=8)
         entry_row = tk.Frame(self, bg=BG)
         entry_row.pack(fill="x", padx=14, pady=6)
@@ -11457,7 +11488,7 @@ class WHOISIntelTool(ToolWindow):
         self.out.insert("1.0", f"Headers para {target}...\n")
         def worker():
             try:
-                req = urllib.request.Request(target, headers={"User-Agent":"OSINIT-Aires"})
+                req = urllib.request.Request(target, headers={"User-Agent":"AMX-Corporative"})
                 with urllib.request.urlopen(req, timeout=8) as r:
                     headers = r.headers
                     txt = f"URL: {target}\nStatus: {r.status}\n\nHEADERS:\n"
@@ -11475,7 +11506,7 @@ class WHOISIntelTool(ToolWindow):
 
 class HeadersAnalyzerTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Headers & UA Analyzer", "650x500")
+        super().__init__(parent, "AMX // Headers & UA Analyzer", "650x500")
         tk.Label(self, text="HEADERS & USER-AGENT ANALYZER", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         tk.Label(self, text="URL:", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack(anchor="w", padx=14)
         self.url_entry = tk.Entry(self, bg=PANEL_BG, fg=TEXT, font=(FONT_MONO, 10), relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -11522,7 +11553,7 @@ class HeadersAnalyzerTool(ToolWindow):
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15",
             "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36",
             "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15",
-            "OSINIT-Aires/1.0 (OSINT Bot)",
+            "AMX-Corporative/1.0 (OSINT Bot)",
         ]
         import random
         ua = random.choice(uas)
@@ -11535,7 +11566,7 @@ class HeadersAnalyzerTool(ToolWindow):
 
 class PortScannerTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Port Scanner", "700x550")
+        super().__init__(parent, "AMX // Port Scanner", "700x550")
         tk.Label(self, text="PORT SCANNER - TCP", bg=BG, fg=ACCENT, font=(FONT_MONO, 12, "bold")).pack(pady=8)
         row = tk.Frame(self, bg=BG)
         row.pack(fill="x", padx=14, pady=6)
@@ -11621,7 +11652,7 @@ class PortScannerTool(ToolWindow):
 
 class LogAnalyzerTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Log Analyzer", "700x500")
+        super().__init__(parent, "AMX // Log Analyzer", "700x500")
         tk.Label(self, text="LOG ANALYZER - Detecta anomalias", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         btn_row = tk.Frame(self, bg=BG)
         btn_row.pack(fill="x", padx=14, pady=6)
@@ -11669,7 +11700,7 @@ class LogAnalyzerTool(ToolWindow):
 
 class TimelineBuilderTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Timeline Builder", "650x500")
+        super().__init__(parent, "AMX // Timeline Builder", "650x500")
         tk.Label(self, text="TIMELINE BUILDER FORENSE", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         self.entries = []
         form = tk.Frame(self, bg=BG)
@@ -11723,7 +11754,7 @@ class TimelineBuilderTool(ToolWindow):
 
 class FileCarverTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // File Carver", "600x450")
+        super().__init__(parent, "AMX // File Carver", "600x450")
         tk.Label(self, text="FILE CARVER - Recupera ficheiros por assinatura", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         tk.Label(self, text="Procura headers JPG, PNG, PDF, ZIP em dump bruto", bg=BG, fg=TEXT_DIM, font=(FONT_MONO, 8)).pack()
         btn_row = tk.Frame(self, bg=BG)
@@ -11774,7 +11805,7 @@ class FileCarverTool(ToolWindow):
 
 class RegistryViewerTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Registry Viewer", "600x400")
+        super().__init__(parent, "AMX // Registry Viewer", "600x400")
         tk.Label(self, text="REGISTRY VIEWER - Analisa hive offline", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         self.out = scrolledtext.ScrolledText(self, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.out.pack(fill="both", expand=True, padx=14, pady=10)
@@ -11783,7 +11814,7 @@ class RegistryViewerTool(ToolWindow):
 
 class NetworkScannerTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Network Scanner", "650x500")
+        super().__init__(parent, "AMX // Network Scanner", "650x500")
         tk.Label(self, text="NETWORK SCANNER - Descobre hosts LAN", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         row = tk.Frame(self, bg=BG)
         row.pack(fill="x", padx=14, pady=6)
@@ -11852,7 +11883,7 @@ class NetworkScannerTool(ToolWindow):
 
 class SubdomainFinderTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Subdomain Finder", "650x500")
+        super().__init__(parent, "AMX // Subdomain Finder", "650x500")
         tk.Label(self, text="SUBDOMAIN FINDER", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         row = tk.Frame(self, bg=BG)
         row.pack(fill="x", padx=14, pady=6)
@@ -11900,7 +11931,7 @@ class SubdomainFinderTool(ToolWindow):
 
 class ThreatIntelTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Threat Intel", "650x500")
+        super().__init__(parent, "AMX // Threat Intel", "650x500")
         tk.Label(self, text="THREAT INTEL - VirusTotal, AbuseIP, Shodan", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         row = tk.Frame(self, bg=BG)
         row.pack(fill="x", padx=14, pady=6)
@@ -11924,7 +11955,7 @@ class ThreatIntelTool(ToolWindow):
 
 class ReportGeneratorTool(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Gerador de Relatório", "650x600")
+        super().__init__(parent, "AMX // Gerador de Relatório", "650x600")
         tk.Label(self, text="GERADOR DE RELATÓRIO DE CASO", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         row = tk.Frame(self, bg=BG)
         row.pack(fill="x", padx=14, pady=6)
@@ -11968,7 +11999,7 @@ class ReportGeneratorTool(ToolWindow):
         try:
             if fmt == "html":
                 html = f"<html><head><meta charset='utf-8'><title>{caso_titulo}</title></head><body style='background:#05080d;color:#d8f8ff;font-family:Consolas;padding:20px'>"
-                html += f"<h1 style='color:#00e5ff'>OSINIT - Relatório - {caso_titulo}</h1>"
+                html += f"<h1 style='color:#00e5ff'>AMX - Relatório - {caso_titulo}</h1>"
                 html += f"<p>Gerado: {datetime.datetime.now()}</p>"
                 if caso:
                     html += f"<h2>Caso</h2><pre>{json.dumps(caso, indent=2, ensure_ascii=False)}</pre>"
@@ -11982,7 +12013,7 @@ class ReportGeneratorTool(ToolWindow):
                 self.out.insert("end", f"\nHTML guardado: {path}\n")
                 webbrowser.open(path)
             else:
-                txt = f"OSINIT - RELATÓRIO - {caso_titulo}\nGerado: {datetime.datetime.now()}\n\nCASO:\n{json.dumps(caso, indent=2, ensure_ascii=False) if caso else 'N/A'}\n\nREGISTOS ({len(buscas)}):\n"
+                txt = f"AMX - RELATÓRIO - {caso_titulo}\nGerado: {datetime.datetime.now()}\n\nCASO:\n{json.dumps(caso, indent=2, ensure_ascii=False) if caso else 'N/A'}\n\nREGISTOS ({len(buscas)}):\n"
                 for b in buscas:
                     txt += f"{b.get('data')} | {b.get('fonte')} | {b.get('descricao')}\n"
                 path = os.path.join(BASE_DIR, f"relatorio_{caso_titulo.replace(' ','_')}.txt")
@@ -12006,7 +12037,7 @@ class ReportGeneratorTool(ToolWindow):
 
 class Calculator(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Calculadora", "300x420")
+        super().__init__(parent, "AMX // Calculadora", "300x420")
         self.expression = ""
         self.display_var = tk.StringVar()
         display = tk.Entry(
@@ -12047,7 +12078,7 @@ class Calculator(ToolWindow):
 
 class Notes(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Notas Gerais", "420x440")
+        super().__init__(parent, "AMX // Notas Gerais", "420x440")
         self.text_area = scrolledtext.ScrolledText(
             self,
             font=(FONT_MONO, 11),
@@ -12083,7 +12114,7 @@ class Converter(ToolWindow):
     }
 
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Conversor", "320x300")
+        super().__init__(parent, "AMX // Conversor", "320x300")
         tk.Label(self, text="VALOR", bg=BG, fg=ACCENT, font=(FONT_MONO, 9, "bold")).pack(pady=(18, 4))
         self.value_entry = tk.Entry(
             self,
@@ -12120,7 +12151,7 @@ class Converter(ToolWindow):
 
 class Todo(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Tarefas", "340x440")
+        super().__init__(parent, "AMX // Tarefas", "340x440")
         self.tasks = load_json(TODO_FILE)
         entry_frame = tk.Frame(self, bg=BG)
         entry_frame.pack(fill="x", padx=14, pady=14)
@@ -12175,7 +12206,7 @@ class Todo(ToolWindow):
 
 class SystemInfo(ToolWindow):
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Sistema", "400x460")
+        super().__init__(parent, "AMX // Sistema", "400x460")
         try:
             hostname = socket.gethostname()
         except Exception:
@@ -12260,7 +12291,7 @@ class SystemInfo(ToolWindow):
 class CAINETool(ToolWindow):
     """CAINE - Computer Aided Investigative Environment"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // CAINE - Computer Aided Investigative Environment", "800x650")
+        super().__init__(parent, "AMX // CAINE - Computer Aided Investigative Environment", "800x650")
         tk.Label(self, text="CAINE 15.0 - FORENSIC LINUX DISTRO", bg=BG, fg=ACCENT, font=(FONT_MONO, 14, "bold")).pack(pady=10)
         
         info = tk.Frame(self, bg="#0a1420", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -12302,7 +12333,7 @@ class CAINETool(ToolWindow):
 
         self.out = scrolledtext.ScrolledText(self, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, height=12, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.out.pack(fill="both", expand=True, padx=14, pady=10)
-        self.out.insert("1.0", "CAINE Tool pronto.\n\nCAINE = Computer Aided Investigative Environment\nBase: Ubuntu 22.04\nKernel: 5.15 forense (não monta discos automaticamente)\n\nCOMO USAR:\n1. Download ISO no site oficial\n2. Cria USB bootável com Rufus/DD\n3. Boot no PC suspeito (modo live, não altera disco)\n4. Usa Guymager para criar imagem E01/DD do disco\n5. Analisa com Autopsy\n\nINTEGRADO NO OSINIT:\n- Autopsy, Wireshark, Volatility já estão em Ferramentas\n- Este painel explica fluxo forense CAINE\n")
+        self.out.insert("1.0", "CAINE Tool pronto.\n\nCAINE = Computer Aided Investigative Environment\nBase: Ubuntu 22.04\nKernel: 5.15 forense (não monta discos automaticamente)\n\nCOMO USAR:\n1. Download ISO no site oficial\n2. Cria USB bootável com Rufus/DD\n3. Boot no PC suspeito (modo live, não altera disco)\n4. Usa Guymager para criar imagem E01/DD do disco\n5. Analisa com Autopsy\n\nINTEGRADO NO AMX:\n- Autopsy, Wireshark, Volatility já estão em Ferramentas\n- Este painel explica fluxo forense CAINE\n")
 
     def criar_dd(self):
         self.out.delete("1.0", "end")
@@ -12334,13 +12365,13 @@ class CAINETool(ToolWindow):
 
     def guia_forense(self):
         self.out.delete("1.0", "end")
-        self.out.insert("1.0", "GUIA FORENSE CAINE - FLUXO COMPLETO:\n\n1. PRESERVAÇÃO:\n   - Não ligar PC suspeito se já desligado\n   - Foto do ecrã, cabos, local\n   - Se ligado, fazer dump RAM com Volatility (winpmem)\n\n2. AQUISIÇÃO:\n   - Boot CAINE Live USB\n   - Guymager → imagem E01 do disco\n   - dd para pendrives, cartões SD\n\n3. ANÁLISE:\n   - Autopsy: recupera ficheiros, timeline, browser history\n   - Wireshark: analisa PCAP se houver captura rede\n   - PhotoRec: recupera deletados\n   - RegRipper: Run keys, USB, RecentDocs\n\n4. RELATÓRIO:\n   - Usa Gerador de Relatório no OSINIT\n   - Inclui hashes, fotos, timeline\n")
+        self.out.insert("1.0", "GUIA FORENSE CAINE - FLUXO COMPLETO:\n\n1. PRESERVAÇÃO:\n   - Não ligar PC suspeito se já desligado\n   - Foto do ecrã, cabos, local\n   - Se ligado, fazer dump RAM com Volatility (winpmem)\n\n2. AQUISIÇÃO:\n   - Boot CAINE Live USB\n   - Guymager → imagem E01 do disco\n   - dd para pendrives, cartões SD\n\n3. ANÁLISE:\n   - Autopsy: recupera ficheiros, timeline, browser history\n   - Wireshark: analisa PCAP se houver captura rede\n   - PhotoRec: recupera deletados\n   - RegRipper: Run keys, USB, RecentDocs\n\n4. RELATÓRIO:\n   - Usa Gerador de Relatório no AMX\n   - Inclui hashes, fotos, timeline\n")
 
 
 class SherlockTool(ToolWindow):
     """Sherlock - Hunt down social media accounts by username"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Sherlock - Username Search", "750x600")
+        super().__init__(parent, "AMX // Sherlock - Username Search", "750x600")
         tk.Label(self, text="SHERLOCK - USERNAME HUNT (300+ SITES)", bg=BG, fg=ACCENT, font=(FONT_MONO, 12, "bold")).pack(pady=8)
         
         top = tk.Frame(self, bg=BG)
@@ -12434,7 +12465,7 @@ class SherlockTool(ToolWindow):
 class MaigretTool(ToolWindow):
     """Maigret - Sherlock improved 2000+ sites"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Maigret - 2000+ Sites", "750x550")
+        super().__init__(parent, "AMX // Maigret - 2000+ Sites", "750x550")
         tk.Label(self, text="MAIGRET - SHERLOCK MELHORADO (2000+ SITES)", bg=BG, fg="#00ff88", font=(FONT_MONO, 12, "bold")).pack(pady=8)
         
         top = tk.Frame(self, bg=BG)
@@ -12472,7 +12503,7 @@ class MaigretTool(ToolWindow):
 class TheHarvesterTool(ToolWindow):
     """TheHarvester - Emails, subdomains, hosts"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // TheHarvester", "750x550")
+        super().__init__(parent, "AMX // TheHarvester", "750x550")
         tk.Label(self, text="THEHARVESTER - EMAILS, SUBDOMAINS, HOSTS", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         row = tk.Frame(self, bg=BG)
@@ -12549,7 +12580,7 @@ class TheHarvesterTool(ToolWindow):
 class HoleheTool(ToolWindow):
     """Holehe - Check if email is used on 120+ sites"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Holehe - Email OSINT", "700x500")
+        super().__init__(parent, "AMX // Holehe - Email OSINT", "700x500")
         tk.Label(self, text="HOLEHE - EMAIL USADO EM 120+ SITES?", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         row = tk.Frame(self, bg=BG)
@@ -12588,7 +12619,7 @@ class HoleheTool(ToolWindow):
 class HIBPTool(ToolWindow):
     """Have I Been Pwned - Verifica vazamentos"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Have I Been Pwned", "700x500")
+        super().__init__(parent, "AMX // Have I Been Pwned", "700x500")
         tk.Label(self, text="HAVE I BEEN PWNED - VAZAMENTOS", bg=BG, fg=ERROR, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         row = tk.Frame(self, bg=BG)
@@ -12620,7 +12651,7 @@ class HIBPTool(ToolWindow):
 class SpiderFootTool(ToolWindow):
     """SpiderFoot - OSINT Automation"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // SpiderFoot - OSINT Automation", "750x550")
+        super().__init__(parent, "AMX // SpiderFoot - OSINT Automation", "750x550")
         tk.Label(self, text="SPIDERFOOT - OSINT AUTOMATION (100+ MÓDULOS)", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         row = tk.Frame(self, bg=BG)
@@ -12656,7 +12687,7 @@ class SpiderFootTool(ToolWindow):
 class ReconNGTool(ToolWindow):
     """Recon-ng - Reconnaissance framework"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Recon-ng", "700x500")
+        super().__init__(parent, "AMX // Recon-ng", "700x500")
         tk.Label(self, text="RECON-NG - RECON FRAMEWORK", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         self.out = scrolledtext.ScrolledText(self, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -12674,7 +12705,7 @@ class ReconNGTool(ToolWindow):
 class FTKImagerTool(ToolWindow):
     """FTK Imager - Forensic Imaging"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // FTK Imager", "700x550")
+        super().__init__(parent, "AMX // FTK Imager", "700x550")
         tk.Label(self, text="FTK IMAGER - IMAGEM FORENSE", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         info = tk.Frame(self, bg="#0a1420", highlightthickness=1, highlightbackground=ACCENT_DIM)
@@ -12697,11 +12728,11 @@ class FTKImagerTool(ToolWindow):
 
         self.out = scrolledtext.ScrolledText(self, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM)
         self.out.pack(fill="both", expand=True, padx=14, pady=10)
-        self.out.insert("1.0", "FTK Imager - Criação de imagem forense\n\nFORMATOS:\n- E01 (Encase, comprimido, com hash, padrão)\n- DD (raw, bit a bit)\n- SMART\n\nPASSO A PASSO FTK Imager:\n1. File > Create Disk Image\n2. Physical Drive ou Logical\n3. Seleciona disco\n4. Add > E01\n5. Preenche caso, examinador, notas\n6. Destino + nome\n7. Fragmenta 2GB (para FAT32)\n8. Finish > Start\n9. Verifica hashes MD5/SHA1\n\nINTEGRADO OSINIT: Guymager (Linux) faz mesmo que FTK no CAINE\n")
+        self.out.insert("1.0", "FTK Imager - Criação de imagem forense\n\nFORMATOS:\n- E01 (Encase, comprimido, com hash, padrão)\n- DD (raw, bit a bit)\n- SMART\n\nPASSO A PASSO FTK Imager:\n1. File > Create Disk Image\n2. Physical Drive ou Logical\n3. Seleciona disco\n4. Add > E01\n5. Preenche caso, examinador, notas\n6. Destino + nome\n7. Fragmenta 2GB (para FAT32)\n8. Finish > Start\n9. Verifica hashes MD5/SHA1\n\nINTEGRADO AMX: Guymager (Linux) faz mesmo que FTK no CAINE\n")
 
     def criar_imagem(self):
         self.out.delete("1.0", "end")
-        self.out.insert("1.0", "CRIAR IMAGEM NO OSINIT (Linux - Guymager):\n\nSe estás em Linux com CAINE ou Ubuntu:\n1. sudo apt install guymager\n2. sudo guymager\n3. Seleciona disco\n4. Formato E01, compressão, hash\n\nNo Windows com FTK Imager:\nFile > Create Disk Image > Physical Drive > ...\n\nComando Linux dd forense:\nsudo dc3dd if=/dev/sda of=/evidence/disco.dd hash=md5 hash=sha256 log=log.txt\n")
+        self.out.insert("1.0", "CRIAR IMAGEM NO AMX (Linux - Guymager):\n\nSe estás em Linux com CAINE ou Ubuntu:\n1. sudo apt install guymager\n2. sudo guymager\n3. Seleciona disco\n4. Formato E01, compressão, hash\n\nNo Windows com FTK Imager:\nFile > Create Disk Image > Physical Drive > ...\n\nComando Linux dd forense:\nsudo dc3dd if=/dev/sda of=/evidence/disco.dd hash=md5 hash=sha256 log=log.txt\n")
 
     def calc_hash(self):
         path = filedialog.askopenfilename()
@@ -12727,13 +12758,13 @@ class FTKImagerTool(ToolWindow):
 
     def passo(self):
         self.out.delete("1.0", "end")
-        self.out.insert("1.0", "PASSO A PASSO COMPLETO FTK IMAGER:\n\n1. PREPARAÇÃO:\n   - Disco externo limpo, com espaço\n   - FTK Imager instalado\n   - Documenta: fotos, notas, hora\n\n2. IMAGEM:\n   - File > Create Disk Image > Physical Drive\n   - Seleciona disco suspeito (ex: \\.\PHYSICALDRIVE1)\n   - Add > E01\n   - Case Number: 2024-001\n   - Evidence Number: 1\n   - Examiner: Teu nome\n   - Notes: Descrição\n   - Destination: D:\Evidencias\n   - Filename: disco_suspeito\n   - Fragment: 2000MB\n   - Finish, Start\n\n3. VERIFICAÇÃO:\n   - Verifica MD5/SHA1 no final\n   - Guarda log\n   - Copia hashes para relatório\n")
+        self.out.insert("1.0", "PASSO A PASSO COMPLETO FTK IMAGER:\n\n1. PREPARAÇÃO:\n   - Disco externo limpo, com espaço\n   - FTK Imager instalado\n   - Documenta: fotos, notas, hora\n\n2. IMAGEM:\n   - File > Create Disk Image > Physical Drive\n   - Seleciona disco suspeito (ex: \\\\.\\PHYSICALDRIVE1)\n   - Add > E01\n   - Case Number: 2024-001\n   - Evidence Number: 1\n   - Examiner: Teu nome\n   - Notes: Descrição\n   - Destination: D:\\Evidencias\n   - Filename: disco_suspeito\n   - Fragment: 2000MB\n   - Finish, Start\n\n3. VERIFICAÇÃO:\n   - Verifica MD5/SHA1 no final\n   - Guarda log\n   - Copia hashes para relatório\n")
 
 
 class ExifToolProTool(ToolWindow):
     """ExifTool Pro - Advanced EXIF"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // ExifTool Pro", "700x500")
+        super().__init__(parent, "AMX // ExifTool Pro", "700x500")
         tk.Label(self, text="EXIFTOOL PRO - METADADOS AVANÇADOS", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         btn_row = tk.Frame(self, bg=BG)
@@ -12793,7 +12824,7 @@ class ExifToolProTool(ToolWindow):
 class PhotonTool(ToolWindow):
     """Photon - Fast crawler"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Photon - Crawler", "700x500")
+        super().__init__(parent, "AMX // Photon - Crawler", "700x500")
         tk.Label(self, text="PHOTON - CRAWLER RÁPIDO OSINT", bg=BG, fg=ACCENT, font=(FONT_MONO, 11, "bold")).pack(pady=8)
         
         row = tk.Frame(self, bg=BG)
@@ -12827,7 +12858,7 @@ class HashEncodingTool(ToolWindow):
     """Hash & Encoding — OSINT utility para hashes, base64, url, hex, rot13 e hash de ficheiros"""
 
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Hash & Encoding", "720x740")
+        super().__init__(parent, "AMX // Hash & Encoding", "720x740")
         # Header info
         tk.Label(self, text="INPUT / TEXTO ORIGINAL", bg=BG, fg=ACCENT, font=(FONT_MONO, 9, "bold")).pack(
             anchor="w", padx=14, pady=(14, 4)
@@ -13088,7 +13119,7 @@ class MetadataTool(ToolWindow):
     """Metadados — lê EXIF de imagens, propriedades de PDF, e info do sistema de ficheiros"""
 
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Metadados", "780x720")
+        super().__init__(parent, "AMX // Metadados", "780x720")
 
         top = tk.Frame(self, bg=BG)
         top.pack(fill="x", padx=14, pady=14)
@@ -13419,7 +13450,7 @@ class MetadataTool(ToolWindow):
 class WiresharkTool(ToolWindow):
     """Wireshark-like - Analisador de rede: conexões ativas, captura bruta, estatísticas"""
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Wireshark - Analisador de Rede", "1150x800")
+        super().__init__(parent, "AMX // Wireshark - Analisador de Rede", "1150x800")
         self.packets = []
         self.capturing = False
         self.capture_thread = None
@@ -13914,7 +13945,7 @@ class WiresharkTool(ToolWindow):
         if not path:
             return
         with open(path, "w", encoding="utf-8") as f:
-            f.write(f"Wireshark Export - OSINIT - {datetime.datetime.now()}\n{'='*60}\n")
+            f.write(f"Wireshark Export - AMX - {datetime.datetime.now()}\n{'='*60}\n")
             for i, p in enumerate(self.packets):
                 f.write(f"{i+1} | {p['time']} | {p['src']} -> {p['dst']} | {p['proto']} | {p['length']} | {p['info']}\n")
         messagebox.showinfo("Exportado", f"Exportado: {path}")
@@ -13967,7 +13998,7 @@ class VolatilityTool(ToolWindow):
     }
     
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Volatility - Análise Dump RAM", "1180x850")
+        super().__init__(parent, "AMX // Volatility - Análise Dump RAM", "1180x850")
         self.file_path = None
         self.file_size = 0
         self.strings_ascii = []
@@ -14034,7 +14065,7 @@ class VolatilityTool(ToolWindow):
         
         self.info_text = scrolledtext.ScrolledText(self.tab_info, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, insertbackground=ACCENT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM, wrap="word")
         self.info_text.pack(fill="both", expand=True, padx=6, pady=6)
-        self.info_text.insert("1.0", "══ VOLATILITY-LIKE // OSINIT ══\n\nSelecione um dump de RAM.\nFormatos: .raw, .mem, .dmp, .bin, .img, .vmem, .vmsn\n\nPlugins simulados:\n- imageinfo, pslist, netscan, strings, hivelist, malfind, hex dump\n\nDica: dumps têm navegador, chats, senhas, chaves cripto.")
+        self.info_text.insert("1.0", "══ VOLATILITY-LIKE // AMX ══\n\nSelecione um dump de RAM.\nFormatos: .raw, .mem, .dmp, .bin, .img, .vmem, .vmsn\n\nPlugins simulados:\n- imageinfo, pslist, netscan, strings, hivelist, malfind, hex dump\n\nDica: dumps têm navegador, chats, senhas, chaves cripto.")
         
         ps_top = tk.Frame(self.tab_pslist, bg=BG)
         ps_top.pack(fill="x", padx=6, pady=4)
@@ -14521,7 +14552,7 @@ class AutopsyTool(ToolWindow):
     ]
     
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Autopsy - Análise Forense de Disco", "1320x900")
+        super().__init__(parent, "AMX // Autopsy - Análise Forense de Disco", "1320x900")
         self.file_path = None
         self.is_folder = False
         self.file_size = 0
@@ -14610,7 +14641,7 @@ class AutopsyTool(ToolWindow):
         self.info_text = scrolledtext.ScrolledText(self.tab_info, font=(FONT_MONO, 9), bg=PANEL_BG, fg=TEXT, insertbackground=ACCENT, relief="flat", highlightthickness=1, highlightbackground=ACCENT_DIM, wrap="word")
         self.info_text.pack(fill="both", expand=True, padx=6, pady=6)
         self.info_text.insert("1.0", 
-            "══ AUTOPSY-LIKE // OSINIT ══\n\n"
+            "══ AUTOPSY-LIKE // AMX ══\n\n"
             "Ferramenta forense para investigação de sistemas de ficheiros.\n\n"
             "Funcionalidades:\n"
             "- IMAGEINFO: tamanho, hashes MD5/SHA256, entropia, tipo FS (NTFS/FAT/ext4), partições\n"
@@ -14919,8 +14950,8 @@ class AutopsyTool(ToolWindow):
             msg = (
                 "Autopsy externo NÃO encontrado.\n\n"
                 "Download: https://www.sleuthkit.org/autopsy/\n"
-                "Esta ferramenta OSINIT é alternativa leve integrada.\n\n"
-                "Instale Autopsy para casos grandes; use OSINIT para triagem rápida."
+                "Esta ferramenta AMX é alternativa leve integrada.\n\n"
+                "Instale Autopsy para casos grandes; use AMX para triagem rápida."
             )
             if messagebox.askyesno("Autopsy Externo", msg + "\n\nAbrir site do Autopsy?"):
                 webbrowser.open("https://www.sleuthkit.org/autopsy/")
@@ -15406,7 +15437,7 @@ class AutopsyTool(ToolWindow):
         
         info += "\n══ CHAIN OF CUSTODY ══\n"
         info += f"Analisado em: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
-        info += f"Ferramenta: OSINIT Autopsy-like v1.0\n"
+        info += f"Ferramenta: AMX Autopsy-like v1.0\n"
         info += "\nUse EXPORTAR para gerar relatório TXT/JSON/CSV para caso."
         
         self.info_text.delete("1.0", "end")
@@ -15893,7 +15924,7 @@ class MaltegoTool(ToolWindow):
     }
 
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Maltego - OSINT Graph", "1350x850")
+        super().__init__(parent, "AMX // Maltego - OSINT Graph", "1350x850")
         self.nodes = {}  # id -> dict
         self.edges = []  # list dict
         self.node_counter = 0
@@ -16019,7 +16050,7 @@ class MaltegoTool(ToolWindow):
         # bottom export bar
         bottom = tk.Frame(self, bg=BG)
         bottom.pack(fill="x", padx=8, pady=(0,8))
-        for txt, cmd in [("📋 COPIAR SELECIONADO", self.copy_selected), ("🔗 EXPORTAR GRAPHML", self.export_graphml), ("📄 RELATÓRIO TXT", self.export_report), ("🎯 OSINIT BUSCA", self.send_to_osint)]:
+        for txt, cmd in [("📋 COPIAR SELECIONADO", self.copy_selected), ("🔗 EXPORTAR GRAPHML", self.export_graphml), ("📄 RELATÓRIO TXT", self.export_report), ("🎯 AMX BUSCA", self.send_to_osint)]:
             b = tk.Button(bottom, text=txt, command=cmd)
             b.pack(side="left", padx=4, ipady=4, fill="x", expand=True)
             style_button(b)
@@ -16555,7 +16586,7 @@ class MaltegoTool(ToolWindow):
         path = filedialog.asksaveasfilename(defaultextension=".json", filetypes=[("Maltego JSON", "*.json"), ("Todos", "*.*")], initialfile="maltego_graph.json")
         if not path:
             return
-        data = {"nodes": self.nodes, "edges": self.edges, "meta": {"created": datetime.datetime.now().isoformat(), "tool": "OSINIT Maltego CE", "version": "1.0"}}
+        data = {"nodes": self.nodes, "edges": self.edges, "meta": {"created": datetime.datetime.now().isoformat(), "tool": "AMX Maltego CE", "version": "1.0"}}
         try:
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
@@ -16621,7 +16652,7 @@ class MaltegoTool(ToolWindow):
             return
         try:
             with open(path, "w", encoding="utf-8") as f:
-                f.write(f"RELATÓRIO MALTEGO // OSINIT\nGerado: {datetime.datetime.now()}\nEntidades: {len(self.nodes)}\nLigações: {len(self.edges)}\n\n")
+                f.write(f"RELATÓRIO MALTEGO // AMX\nGerado: {datetime.datetime.now()}\nEntidades: {len(self.nodes)}\nLigações: {len(self.edges)}\n\n")
                 for nid, node in self.nodes.items():
                     f.write(f"[{node['type']}] {node['value']} @ ({node['x']:.0f},{node['y']:.0f})\n")
                     conns = [e for e in self.edges if e['from']==nid or e['to']==nid]
@@ -16706,7 +16737,7 @@ class TranslatorTool(ToolWindow):
     LANGS = {"auto - Detetar": "auto","pt - Português": "pt","en - Inglês": "en","es - Espanhol": "es","fr - Francês": "fr","de - Alemão": "de","it - Italiano": "it","nl - Holandês": "nl","ru - Russo": "ru","zh - Chinês": "zh","ja - Japonês": "ja","ko - Coreano": "ko","ar - Árabe": "ar","hi - Hindi": "hi","tr - Turco": "tr","pl - Polaco": "pl","uk - Ucraniano": "uk","ro - Romeno": "ro","sv - Sueco": "sv","no - Norueguês": "no"}
     LANG_CODES = {"auto - Detetar": "auto","pt - Português": "pt","en - Inglês": "en","es - Espanhol": "es","fr - Francês": "fr","de - Alemão": "de","it - Italiano": "it","nl - Holandês": "nl","ru - Russo": "ru","zh - Chinês": "zh-CN","ja - Japonês": "ja","ko - Coreano": "ko","ar - Árabe": "ar","hi - Hindi": "hi","tr - Turco": "tr","pl - Polaco": "pl","uk - Ucraniano": "uk","ro - Romeno": "ro","sv - Sueco": "sv","no - Norueguês": "no"}
     def __init__(self, parent):
-        super().__init__(parent, "OSINIT // Tradutor", "760x720")
+        super().__init__(parent, "AMX // Tradutor", "760x720")
         self._translating=False
         top=tk.Frame(self, bg=BG)
         top.pack(fill="x", padx=14, pady=14)

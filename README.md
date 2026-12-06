@@ -1,184 +1,132 @@
 <div align="center">
 
-# ⚡ OSINIT // AIRES
+<img src="amx_logo.png" alt="AmX Corporative Lda" width="420">
 
-**Suite modular de OSINT, investigação e ferramentas — 100% Python · stdlib · interface Tkinter dark/cyan**
+# ⚡ AmX Corporative Lda — Source Edition
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Tkinter](https://img.shields.io/badge/GUI-Tkinter-00E5FF?style=for-the-badge)](https://docs.python.org/3/library/tkinter.html)
-[![Zero Deps](https://img.shields.io/badge/dependencies-stdlib%20only-00FF88?style=for-the-badge)](#-requisitos)
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-0078D6?style=for-the-badge&logo=windows&logoColor=white)](#-instalação)
-[![Build](https://img.shields.io/badge/build-PyInstaller-FFB700?style=for-the-badge)](https://pyinstaller.org/)
+**Código-fonte completo · Python 3.11+ · stdlib · Tkinter**
 
 </div>
 
 ---
 
-## 📖 Sobre
+## 📖 O que é esta pasta
 
-**OSINIT // AIRES** é uma aplicação desktop modular para investigação OSINT, gestão de casos e um conjunto alargado de utilitários técnicos — tudo dentro de uma única app, sem dependências externas além da biblioteca padrão do Python.
+Esta é a **edição de código-fonte / desenvolvimento** da AmX Corporative Lda.
+Contém a aplicação completa, os testes, as specs de compilação e a configuração
+necessária para continuar o desenvolvimento.
 
-Interface em **Tkinter** com tema *dark cyan*, login local com JWT, notificações por webhook, e um sistema de ferramentas extensível.
-
-> ⚠️ **Uso responsável:** todo o software é fornecido para fins **educacionais, de pesquisa e ambientes controlados / servidores próprios**. Não utilizes em sistemas ou servidores de terceiros sem autorização.
-
----
-
-## ✨ Módulos
-
-| Módulo | O que faz |
-| :--- | :--- |
-| 👤 **Usuário** | Perfil, credenciais, sessão e definições da conta |
-| ✦ **Rede Aires** | Feed social interno — posts, mensagens, follows, voz |
-| 🔎 **Investigação** | Dashboard, buscas, casos, clientes, OSINT, veículos, câmaras, aviões, barcos e drones |
-| 🤖 **IA** | Chat multi-provider com histórico de threads e contexto |
-| 📺 **IPTV** | Lista de canais e player (schema em `iptv.json`) |
-| 📻 **Radio** | Estações configuráveis (`radio.json`) |
-| 🎵 **Music** | Biblioteca e reprodução local |
-| 🎮 **Cheats** | Jogos, Lua Executor, Debug Local, Injector Lab e **Dumper** |
-| 🖼️ **Imagens** | Processamento, metadados e utilitários de imagem |
-| 🎭 **Sp00fer** | HWID / MAC / serial / SMBIOS (ambiente controlado) |
-| 🌐 **Navegadores** | Browser interno com suporte a proxy/Tor |
-| 🧰 **Ferramentas** | 38+ ferramentas (OSINT, forense, rede, utilitários) + **282 scripts embutidos** |
-| 🛡 **Administração** | Gestão de utilizadores, UI config, webhooks e logs |
-| 💀 **Hacker** | Payloads, recon e utilitários ofensivos (laboratório) |
+As pastas **Cliente** e **Free** no Desktop são distribuições já compiladas.
+Alterações feitas aqui só aparecem nelas depois de recompilar e copiar os `.exe`.
 
 ---
 
-## 🛠 Ferramentas em destaque
+## 🚀 Arranque rápido
 
-<table>
-<tr><td width="50%" valign="top">
+Requisitos: **Windows 10/11 x64** e **Python 3.11+** (Tkinter incluído no
+instalador oficial do Python). Não é necessário `pip install` para executar.
 
-**🔍 OSINT & Recon**
-- WHOIS / headers analyzer
-- Subdomain finder · port scanner
-- Network scanner · threat intel
-- Sherlock · Maigret · theHarvester
-- Holehe · HIBP · SpiderFoot · Recon-ng
+```bat
+run_free.bat     :: abre a edição Free, sem licença
+run_full.bat     :: abre a edição Full (login / KeyAuth)
+test.bat         :: corre a suite pytest
+build_all.bat    :: compila os dois executáveis para dist\
+```
 
-</td><td width="50%" valign="top">
+Ou pela linha de comandos:
 
-**🧪 Forense & Dados**
-- File carver · timeline builder
-- EXIF / metadata · steganography
-- Log analyzer · registry viewer
-- Hash & encoding · QR codes
-- Report generator · SQL console
-
-</td></tr>
-<tr><td valign="top">
-
-**🐍 282 scripts embutidos**
-Todos os scripts ficam compilados no dicionário `EMBEDDED_SCRIPTS` — disponíveis na app mesmo sem a pasta de origem. Executam num processo separado com consola própria.
-
-</td><td valign="top">
-
-**🎨 Interface**
-- Tema dark/cyan, acento configurável
-- Sidebar personalizável e categorias próprias
-- Hotkeys, sliders e componentes custom
-- Notificações Discord via webhook
-
-</td></tr>
-</table>
-
----
-
-## 🚀 Instalação
-
-### Requisitos
-
-- **Python 3.11+** (testado em 3.15)
-- **Windows 10/11 x64**
-- Sem `pip install` — apenas biblioteca padrão (`tkinter`, `urllib`, `ssl`, `sqlite3`, …)
-
-### Executar a partir do código
-
-```bash
-git clone https://github.com/airezito8/OsinitAires.git
-cd OsinitAires
+```bat
+python VersionFree.py
 python Versionv3.py
+python -m pytest -q
 ```
 
-### Compilar executável (opcional)
+## 🧪 Testes
 
-```bash
-pip install pyinstaller
-pyinstaller --noconfirm --onefile --name OsinitAires Versionv3.py
+```bat
+python -m pytest -q
 ```
 
-O binário final fica em `dist/OsinitAires.exe`.
+A suite corre offline e cobre temas, PDF, plugins, atualizações, cache, retry,
+logging, JWT, schemas e as ferramentas. Estado atual: **287 passed, 3 skipped**.
 
-> 🔧 Compila **sem** `--windowed` para manter a consola visível — útil para debug.
+Verificação extra de sintaxe:
 
----
+```bat
+python -W error::SyntaxWarning -m compileall -q .
+```
+
+## 📦 Compilar
+
+```bat
+python -m PyInstaller --noconfirm AmXCorporativeLda.spec
+python -m PyInstaller --noconfirm AmXFree.spec
+```
+
+Os executáveis ficam em `dist\`:
+
+- `dist\AmXCorporativeLda.exe` — edição Full;
+- `dist\AmXFree.exe` — edição Free.
+
+> A consola fica visível de propósito (`console=True`) para facilitar o debug.
+> O PyInstaller é a única ferramenta externa necessária e só para compilar.
 
 ## 🗂 Estrutura
 
+```text
+AmX Corporative Lda - Source/
+├── Versionv3.py              # aplicação principal (Full)
+├── VersionFree.py            # entry point Free, sem KeyAuth
+├── airtheme.py               # temas dark / glass / light (e variantes)
+├── airpdf.py                 # relatórios PDF só com stdlib
+├── airplugins.py             # API de plugins
+├── airupdate.py              # verificador de atualizações + SHA-256
+├── airsearch.py              # pesquisa global, paleta Ctrl+K, favoritos e atalhos
+├── airbackup.py              # backups ZIP com rotação
+├── airgames.py               # categorias de jogos, APIs, pesquisa e downloads
+├── airemulation.py           # emuladores PlayStation, ROMs, BIOS
+├── airsettings.py            # Big Picture, integrações, notificações, transferências, servidores e idioma
+├── airservers.py            # conexões de servidor e shell do terminal
+├── airproviders.py          # gateway local OpenAI, custom providers e opencode
+├── airlog.py · aircache.py · airetry.py
+├── tools_dns_lookup.py · tools_password_strength.py · tools_user_agent.py
+├── generate_embedded.py      # gerador de scripts embutidos
+├── merged_scripts.py         # artefacto gerado (a app usa o literal em Versionv3.py)
+├── painel_app.py             # painel auxiliar/legado
+├── amx.ico · amx_logo.png
+├── AmXCorporativeLda.spec · AmXFree.spec
+├── plugins/                  # plugins do utilizador + exemplo
+├── tests/                    # suite pytest offline
+├── iptv.json · radio.json    # dados de exemplo
+├── *.schema                  # schemas JSON
+├── ui_config.json            # configuração local de UI (light)
+├── update_manifest.example.json
+├── AGENTS.md                 # instruções para agentes / manutenção
+└── run_*.bat · build_all.bat · test.bat
 ```
-Aires/
-├── Versionv3.py           # aplicação principal (páginas, tools, EMBEDDED_SCRIPTS)
-├── VersionPyhonv1.py      # versão anterior
-├── VersionPhthonv2.py     # versão anterior
-├── testingversions.py     # snapshot de desenvolvimento
-├── painel_app.py          # painel auxiliar
-├── generate_embedded.py   # gera EMBEDDED_SCRIPTS a partir de uma pasta de scripts
-├── merged_scripts.py      # dicionário com os 282 scripts
-├── iptv.json / radio.json # dados de canais e estações
-└── *.schema               # schemas JSON de validação
-```
 
-### Dados locais (não versionados)
+## ⚙️ Configuração
 
-`api_config.json` · `ia_config.json` · `license_record.json` · `session_jwt.json` · `refresh_tokens.json` · `jwt_secret.key` · `rede_aires_*.json`
+- **Versão**: `APP_VERSION` em `Versionv3.py`.
+- **Tema/acento/sidebar**: `ui_config.json`; a app também permite alterar em
+  **Administração → Aparência**.
+- **Pesquisa/atalhos**: `Ctrl+K` abre a paleta; favoritos e recentes ficam em `ui_config.json`.
+- **Jogos**: categorias na página **Jogos**; as APIs configuram-se em
+  `games_sources.json` (formato em `games_sources.example.json`).
+- **Plugins**: coloca `plugins/meu_plugin.py` com `PLUGIN` e `run(ctx)`.
+- **Atualizações**: configura o URL do manifesto em **Administração → Aplicação**.
+  O formato está em `update_manifest.example.json`.
 
-Estes ficheiros são criados em runtime e estão no `.gitignore` — **nunca os publiques**.
-
----
+Os ficheiros de runtime (`users.json`, `api_config.json`, `session_jwt.json`,
+`refresh_tokens.json`, etc.) são criados nesta pasta e **não** devem ser
+versionados. Vê o `.gitignore`.
 
 ## 🔐 Segurança
 
-- Credenciais e tokens **não** são versionados.
-- O `jwt_secret.key` é gerado localmente; não o partilhes.
-- Webhooks do Discord são configurados pela UI (Administração) e guardados só no `api_config.json` local.
-- Se expuseres um webhook ou token por engano, **revoga-o imediatamente** no respetivo serviço.
+Nunca copies para aqui credenciais, chaves JWT, webhooks ou dados de clientes.
+O `jwt_secret.key` é gerado localmente e não deve ser partilhado. Usa a aplicação
+apenas em sistemas próprios ou com autorização explícita.
 
----
+## ⚖️ Licença
 
-## 🧭 Roadmap
-
-- [ ] Temas adicionais (light / glass)
-- [ ] Exportação de relatórios em PDF
-- [ ] Plugin API para ferramentas externas
-- [ ] Auto-update do executável
-
----
-
-## ⚖️ Licença & Disclaimer
-
-Distribuído sob a licença incluída em [`LICENSE`](LICENSE).
-
-Este projeto é disponibilizado **“as is”**, sem garantias. O autor não se responsabiliza por uso indevido, danos ou violação de termos de serviço de terceiros. **Usa apenas em sistemas que te pertencem ou para os quais tens autorização explícita.**
-
-<div align="center">
-
-**OSINIT // AIRES** — *built for research, not for trouble.*
-
-</div>
-
----
-
-## AmX Corporative Lda (App)
-
-**Versão atual:** 2.3.16  
-**Repositório:** https://github.com/airezito8/AmX-Corporative-Lda
-
-### Downloads
-- Free: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXFree.exe
-- Corporate: https://github.com/airezito8/AmX-Corporative-Lda/releases/download/v2.3.16/AmXCorporativeLda.exe
-
-### Manifestos (auto-update)
-- Free: https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/manifest-free.json
-- Corporate: https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/manifest-corporate.json
-- Status (bloqueio): https://raw.githubusercontent.com/airezito8/AmX-Corporative-Lda/main/status.json
+Distribuído sob a licença em [`LICENSE`](LICENSE).

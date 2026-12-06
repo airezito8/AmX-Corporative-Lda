@@ -1,31 +1,59 @@
-# ── Build artifacts (80MB each) ──
+# ── Build / distribuição ──
 build/
 dist/
-*.spec
+*.exe
 *.pkg
-OsinitAires.exe
 
-# ── Python caches ──
+# ── Python ──
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+.pytest_cache/
 
-# ── Tooling / IDE metadata ──
+# ── Configuração e estado local ──
+api_config.json
+ia_config.json
+ia_threads.json
+emulation.json
+games.json
+games_sources.json
+license_record.json
+session_jwt.json
+refresh_tokens.json
+jwt_secret.key
+*.key
+notifications.json
+users.json
+casos.json
+clientes.json
+buscas.json
+camaras.json
+music.json
+filmes.json
+games.json
+games_sources.json
+games_downloads.json
+musica_biblioteca.json
+musica_playlists.json
+musica_estado.json
+rede_aires_*.json
+
+# ── Dados opcionais / volumosos ──
+logs/
+updates/
+backups/
+reports/
+captures/
+tor_embedded/
+relatorio_*.html
+relatorio_*.txt
+*.mp4
+*.log
+
+# ── Ferramentas / IDE ──
 .freebuff/
 .cloud-attachments/
 .vscode/
+.idea/
 desktop.ini
-
-# ── Credenciais e estado local (NUNCA publicar) ──
-jwt_secret.key
-session_jwt.json
-refresh_tokens.json
-api_config.json
-ia_config.json
-license_record.json
-notifications.json
-rede_aires_users.json
-rede_aires_messages.json
-rede_aires_posts.json
-rede_aires_follows.json
-rede_aires_voz.json
+Thumbs.db
+.DS_Store

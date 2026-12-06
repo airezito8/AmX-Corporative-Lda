@@ -1,0 +1,10 @@
+{
+  "sources": [
+    {
+      "name": "Exemplo API de Jogos",
+      "url": "https://api.exemplo.com/jogos?q={query}",
+      "category": "PS4",
+      "enabled": false
+    }
+  ]
+}
