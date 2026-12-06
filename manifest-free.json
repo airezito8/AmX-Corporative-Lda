@@ -1,6 +1,6 @@
 {
-  "version": "2.3.11",
-  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.11/AmXFree.exe",
-  "sha256": "c1f8b8045d569c1784f65e8e0c818ecf56609935b5ab9ded9762b62bfc097ab0",
-  "notes": "Novo: bloqueio remoto via status.json ou manifesto; webhook Discord opcional; removida categoria Updates do Dashboard."
+  "version": "2.3.12",
+  "url": "https://github.com/airezito8/OsinitAires/releases/download/v2.3.12/AmXFree.exe",
+  "sha256": "4472982bce14d37877b4bf076e75ee855b1c319b17fb43fa49ae986cf5751d52",
+  "notes": "Novo: Rede AmX sincroniza mensagens de chat em tempo real via UDP multicast (LAN) entre PCs."
 }
